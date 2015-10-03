@@ -2,12 +2,19 @@ Our current work consist on non-semantic preserving optimizations. These optimiz
 I order to test if our optimizations actually runs faster, we generate benchmarks automatically for the code being transformed. We use the environment provided by the unit tests of the project as base for these generated benchmarks.
 
 The generation process goes as follows:
+
 1. We detect all variables being used by the snippet.
+
 2. All variables not being declared inside the snippet are mark as *input*
+
 3. We instrument the original code to record the value of all *inputs* variables just before and after the execution of the snippet and store the values in file.
+
 4. We generate a benchmark containing a the setup method with Level.Trial loading the *input* values from file. 
+
 5. All *inputs* being modified during the benchmark run are reset in the begining of the benchmark.
+
 6. A unit test is created to ensure that the benchmark is producing the same results than the original code
+
 
 ## Example of a generated benchmark 
 
