@@ -1,1 +1,62 @@
-Our current work consist on non-semantic preserving optimizations. Non-semantic preserving optimizations can be usefull when the data output admits somee degree of aproximation.
+Our current work consist on non-semantic preserving optimizations. These optimizations can be usefull when the data output admits somee degree of aproximation.
+I order to test whether our optimizations actually runs faster, we generate benchmarks automatically for of the code being transformed. We use the environment provided by the unit tests of the project as base for these generated benchmarks.
+
+The process goes like follows:
+1. We detect all variables being used by the snippet.
+2. All variables not being declared inside the snippet are mark as *input*
+3. We instrument the original code to record the value of all *inputs* variables just before the execution of the snippet and store them in file.
+4. We generate a benchmark containing a the setup method with Level.Trial loading the *input* values from file. 
+5. All *inputs* being modified during the benchmark run are reset in the begining of the benchmark.
+
+## Example of a generated benchmark 
+
+	@State(Scope.Thread)
+	public class com_jsyn_data_HammingWindow_26_ORIGINAL {
+
+		static final String INPUT_ROOT_FOLDER = "C:/MarcelStuff/DATA/DIVERSE/logs/input-data";
+		static final String INPUT_DATA_FILE = "com-jsyn-data-HammingWindow-26";
+
+		public int i;
+		public int length;
+		public double[] data;
+		public double alpha;
+		public double beta;
+		public double scaler;
+
+		@Setup(Level.Trial)
+		public void setup() {
+			try {
+				DataInputStream s = Loader.getStream(INPUT_ROOT_FOLDER, INPUT_DATA_FILE);
+
+				length = Loader.readint(s);
+				data = Loader.readArraydouble(s);
+				alpha = Loader.readdouble(s);
+				beta = Loader.readdouble(s);
+				scaler = Loader.readdouble(s);
+
+				s.close();
+			} catch (Exception e) {
+				throw new RuntimeException(e);
+			}
+		}
+
+		@Benchmark
+		public void doBenchmark() {
+			for (int i = 0; i < length; i++) {
+				data[i] = alpha - (beta * (java.lang.Math.cos((i * scaler))));
+			}
+		}
+	}
+
+
+
+### Limitations:
+1. Snippets something else than primitive types variables, their classes counterparts and collections, are **NOT** benchmarked.  
+2. Snippets containing a dynamic method call to something else than a java.lang.collection class are **NOT** benchmarked.
+
+### Treats to validity
+1. We must trust that the unit test are properly describing the correct functioning of the code. We cannot ensure that our optimizations will work (or not) in an scenario not provided by the tests. 
+
+2. The JavaVMs are complex smart systems that optimize code in very clever ways. 
+
+3. Also the limitations of the generation.
