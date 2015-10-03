@@ -5,7 +5,7 @@ The generation process goes as follows:
 
 1. We detect all variables being used by the snippet.
 
-2. All variables not being declared inside the snippet are mark as *input*
+2. All variables not being declared inside the snippet are marked as *input*
 
 3. We instrument the original code to record the value of all *inputs* variables just before and after the execution of the snippet and store the values in file.
 
