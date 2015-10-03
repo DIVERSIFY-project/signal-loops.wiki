@@ -85,7 +85,7 @@ The generation process goes as follows:
             double beta = Loader.readdouble(s);
             double scaler = Loader.readdouble(s);
             assertEquals(benchmark.length, length);
-            assertDoubleArrayEquals(benchmark.data, data);
+            BencharkingAssertions.assertDoubleArrayEquals(benchmark.data, data);
             assertEquals(benchmark.alpha, alpha);
             assertEquals(benchmark.beta, beta);
             assertEquals(benchmark.scaler, scaler);
