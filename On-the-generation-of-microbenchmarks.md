@@ -58,21 +58,13 @@ The generation process goes as follows:
 
 ## Example of the generated unit test for this benchmark:
 
-    package fr.inria.diverse.perfbench;
-    
-    import org.junit.Test;
-
-    import java.io.DataInputStream;
-
-    import static junit.framework.TestCase.assertEquals;
-
     public class com_jsyn_data_HammingWindow_26Test {
 
-        static final String INPUT_ROOT_FOLDER = "/DATA/DIVERSE/logs/output-data";
+        static final String INPUT_ROOT_FOLDER = "C:/MarcelStuff/DATA/DIVERSE/logs/input-data";
         static final String INPUT_DATA_FILE = "com-jsyn-data-HammingWindow-26";
-        
+
         @Test
-        public void testOriginal() {
+        public void testOriginal() throws IOException {
             com_jsyn_data_HammingWindow_26_ORIGINAL benchmark =
                 new com_jsyn_data_HammingWindow_26_ORIGINAL();
             benchmark.setup();
@@ -84,15 +76,18 @@ The generation process goes as follows:
             double alpha = Loader.readdouble(s);
             double beta = Loader.readdouble(s);
             double scaler = Loader.readdouble(s);
+            
+            s.close();
+            
             assertEquals(benchmark.length, length);
-            BencharkingAssertions.assertDoubleArrayEquals(benchmark.data, data);
+            BenchAsserts.assertDoubleArrayEquals(benchmark.data, data);
             assertEquals(benchmark.alpha, alpha);
             assertEquals(benchmark.beta, beta);
             assertEquals(benchmark.scaler, scaler);
-            
-        }
-    }
 
+        }
+
+    }
 
 ### Limitations:
 1. Snippets something else than primitive types variables, their classes counterparts and collections, are **NOT** benchmarked.  
