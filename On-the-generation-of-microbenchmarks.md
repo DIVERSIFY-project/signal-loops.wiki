@@ -7,7 +7,7 @@ The generation process goes as follows:
 
 2. All variables not being declared inside the snippet are marked as *input*
 
-3. We instrument the original code to record the value of all *inputs* variables just before and after the execution of the snippet and store the values in file.
+3. We instrument the original code to record the value of all *inputs* variables just before and after the execution of the snippet and store these values in file.
 
 4. We generate a benchmark containing a setup method with Level.Trial that loads all the *input* values from file. 
 
