@@ -1,5 +1,5 @@
-Our current work consist on non-semantic preserving optimizations. These optimizations can be usefull when the data output admits somee degree of aproximation.
-I order to test if our optimizations actually runs faster, we generate benchmarks automatically for the code being transformed. We use the environment provided by the unit tests of the project as base for these generated benchmarks.
+Our current work consist on non-semantic preserving transformations. These transformations can be usefull when the data output admits somee degree of aproximation.
+I order to test if our transformations actually runs faster, we generate benchmarks automatically for the code being transformed. We use the environment provided by the unit tests of the project as base for these generated benchmarks.
 
 The generation process goes as follows:
 
@@ -90,12 +90,12 @@ The generation process goes as follows:
     }
 
 ### Limitations:
-1. Snippets something else than primitive types variables, their classes counterparts and collections, are **NOT** benchmarked.  
+1. Snippets containing something else than primitive types variables, their class counterparts and collections, are **NOT** benchmarked.  
 2. Snippets containing a dynamic method call to something else than a java.lang.collection class are **NOT** benchmarked.
 
 ### Discussion
-1. We must trust that the unit test are properly describing the correct functioning of the code. We cannot ensure that our optimizations will work (or not) in an scenario not provided by the tests. 
+1. We must trust that the unit test of the original code are properly describing its correct functioning. We cannot ensure that our optimizations will work (or not) in an scenario not provided by these tests. 
 
-2. The JavaVMs are complex smart systems that optimize code in very clever ways. Since we want to test the code in isolation, we must be very carefull not to disable optimizations that would apply in production code, as well as prevent those that would not occur. As an instance, in the example given, loop unrolling is considered an aceptable optimization since it may ocurr on production code, while dead code elimination may not. We hope to detect weird cases using the generated unit tests.
+2. The JavaVMs are complex smart systems that optimize code in very clever ways. Since we want to test the code in isolation, we must be very carefull to allow optimizations that would apply in production code, as well as prevent those that would not occur. As an instance, in the example given, loop unrolling is considered an aceptable optimization since it may ocurr on production code, while dead code elimination may not. We hope to detect weird cases using the generated unit tests.
 
 3. The generation is limited to certain cases.
