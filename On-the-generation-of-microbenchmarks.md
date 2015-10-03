@@ -56,7 +56,7 @@ The generation process goes as follows:
 		}
 	}
 
-## Example of the generated unit test for this:
+## Example of the generated unit test for this benchmark:
 
     package fr.inria.diverse.perfbench;
     
