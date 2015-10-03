@@ -9,11 +9,11 @@ The generation process goes as follows:
 
 3. We instrument the original code to record the value of all *inputs* variables just before and after the execution of the snippet and store the values in file.
 
-4. We generate a benchmark containing a the setup method with Level.Trial loading the *input* values from file. 
+4. We generate a benchmark containing a setup method with Level.Trial that loads all the *input* values from file. 
 
-5. All *inputs* being modified during the benchmark run are reset in the begining of the benchmark.
+5. *Inputs* being modified during the benchmark run are restored in the begining of the benchmark.
 
-6. A unit test is created to ensure that the benchmark is producing the same results than the original code
+6. A unit test is created to ensure that the benchmarked code is producing the same results than the original code
 
 
 ## Example of a generated benchmark 
@@ -21,7 +21,7 @@ The generation process goes as follows:
 	@State(Scope.Thread)
 	public class com_jsyn_data_HammingWindow_26_ORIGINAL {
 
-		static final String INPUT_ROOT_FOLDER = "C:/MarcelStuff/DATA/DIVERSE/logs/input-data";
+		static final String INPUT_ROOT_FOLDER = "/DATA/DIVERSE/logs/input-data";
 		static final String INPUT_DATA_FILE = "com-jsyn-data-HammingWindow-26";
 
 		public int i;
@@ -68,7 +68,7 @@ The generation process goes as follows:
 
     public class com_jsyn_data_HammingWindow_26Test {
 
-        static final String INPUT_ROOT_FOLDER = "C:/MarcelStuff/DATA/DIVERSE/logs/input-data";
+        static final String INPUT_ROOT_FOLDER = "/DATA/DIVERSE/logs/output-data";
         static final String INPUT_DATA_FILE = "com-jsyn-data-HammingWindow-26";
         
         @Test
