@@ -1,7 +1,7 @@
 Our current work consist on non-semantic preserving optimizations. These optimizations can be usefull when the data output admits somee degree of aproximation.
-I order to test whether our optimizations actually runs faster, we generate benchmarks automatically for of the code being transformed. We use the environment provided by the unit tests of the project as base for these generated benchmarks.
+I order to test whether our optimizations actually runs faster, we generate benchmarks automatically for the code being transformed. We use the environment provided by the unit tests of the project as base for these generated benchmarks.
 
-The process goes like follows:
+The generation process goes as follows:
 1. We detect all variables being used by the snippet.
 2. All variables not being declared inside the snippet are mark as *input*
 3. We instrument the original code to record the value of all *inputs* variables just before the execution of the snippet and store them in file.
@@ -54,9 +54,9 @@ The process goes like follows:
 1. Snippets something else than primitive types variables, their classes counterparts and collections, are **NOT** benchmarked.  
 2. Snippets containing a dynamic method call to something else than a java.lang.collection class are **NOT** benchmarked.
 
-### Treats to validity
+### Discussion
 1. We must trust that the unit test are properly describing the correct functioning of the code. We cannot ensure that our optimizations will work (or not) in an scenario not provided by the tests. 
 
-2. The JavaVMs are complex smart systems that optimize code in very clever ways. 
+2. The JavaVMs are complex smart systems that optimize code in very clever ways. Since we want to test the code in isolation, we must be very carefull not to disable optimizations that would apply in production code, as well as prevent those that would not occur. 
 
 3. Also the limitations of the generation.
