@@ -98,4 +98,4 @@ The generation process goes as follows:
 
 2. The JavaVMs are complex smart systems that optimize code in very clever ways. Since we want to test the code in isolation, we must be very carefull not to disable optimizations that would apply in production code, as well as prevent those that would not occur. As an instance, in the example given, loop unrolling is considered an aceptable optimization since it may ocurr on production code, while dead code elimination may not. We hope to detect weird cases using the generated unit tests.
 
-3. Also the limitations of the generation.
+3. The generation is limited to certain cases.
