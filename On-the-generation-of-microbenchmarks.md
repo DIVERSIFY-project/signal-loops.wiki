@@ -1,1 +1,1 @@
-Here we talk about microbenchmark and why we do it like that
+Our current work consist on non-semantic preserving optimizations. Non-semantic preserving optimizations can be usefull when the data output admits somee degree of aproximation.
